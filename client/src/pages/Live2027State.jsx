@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import LayoutGrid from 'lucide-react/dist/esm/icons/layout-grid';
 import List from 'lucide-react/dist/esm/icons/list';
 import Search from 'lucide-react/dist/esm/icons/search';
+import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down';
+import ChevronUp from 'lucide-react/dist/esm/icons/chevron-up';
 import { api } from '../api/client';
 import { getVibrantPartyColor } from '../utils/party_utils';
 import PartyBadge from '../components/PartyBadge';
@@ -43,6 +45,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
   const [loading, setLoading] = useState(true);
   const [selectedDistrict, setSelectedDistrict] = useState('All');
   const [districtSearch, setDistrictSearch] = useState('');
+  const [isDistrictOpen, setIsDistrictOpen] = useState(false);
   const [filterMode, setFilterMode] = useState('ALL'); // ALL | DECLARED | TBD
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode] = useState('table');
@@ -78,6 +81,8 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
     let active = true;
     setLoading(true);
     setSelectedDistrict('All');
+    setDistrictSearch('');
+    setIsDistrictOpen(false);
     setFilterMode('ALL');
     setSearchQuery('');
 
@@ -285,75 +290,90 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
         </div>
       ) : (
         <div className="two-column-grid" style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '28px', alignItems: 'start' }}>
-          {/* LEFT DISTRICT INDEX */}
-          <aside className="gazette-card" style={{ padding: '16px', borderTop: '3px solid var(--ink-black)', position: 'sticky', top: '84px' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--ink-black)', marginBottom: '10px', textTransform: 'uppercase' }}>
+          {/* LEFT DISTRICT INDEX (Collapsible on mobile, auto-closes on selection) */}
+          <aside className="gazette-card" style={{ padding: '14px 16px', borderTop: '3px solid var(--ink-black)', position: 'sticky', top: '84px' }}>
+            <button
+              type="button"
+              className="mobile-filter-toggle"
+              onClick={() => setIsDistrictOpen((prev) => !prev)}
+              aria-expanded={isDistrictOpen}
+            >
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {`District: ${selectedDistrict === 'All' ? `All Districts (${seats.length})` : `${selectedDistrict} (${districtScoped.length})`}`}
+              </span>
+              {isDistrictOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </button>
+
+            <div className="desktop-filter-heading" style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--ink-black)', marginBottom: '10px', textTransform: 'uppercase' }}>
               {`Districts (${districts.length})`}
             </div>
-            <div style={{ position: 'relative', marginBottom: '10px' }}>
-              <Search size={13} color="#575753" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
-              <input
-                type="text"
-                placeholder="Filter district..."
-                value={districtSearch}
-                onChange={(e) => setDistrictSearch(e.target.value)}
-                style={{ paddingLeft: '30px', height: '32px', fontSize: '12.5px' }}
-              />
-            </div>
-            <div style={{ maxHeight: '460px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <button
-                type="button"
-                onClick={() => setSelectedDistrict('All')}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '7px 10px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  fontSize: '12.5px',
-                  fontFamily: 'var(--font-sans)',
-                  fontWeight: selectedDistrict === 'All' ? 700 : 500,
-                  backgroundColor: selectedDistrict === 'All' ? 'var(--ink-black)' : 'transparent',
-                  color: selectedDistrict === 'All' ? '#FFFFFF' : 'var(--ink-charcoal)'
-                }}
-              >
-                <span>All Districts</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.8 }}>{seats.length}</span>
-              </button>
-              {filteredDistricts.map(([dist, cnt]) => {
-                const active = selectedDistrict === dist;
-                return (
-                  <button
-                    key={dist}
-                    type="button"
-                    onClick={() => setSelectedDistrict(dist)}
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      padding: '7px 10px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      fontSize: '12.5px',
-                      fontFamily: 'var(--font-sans)',
-                      fontWeight: active ? 700 : 500,
-                      backgroundColor: active ? 'var(--ink-black)' : 'transparent',
-                      color: active ? '#FFFFFF' : 'var(--ink-charcoal)'
-                    }}
-                  >
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: '6px' }}>{dist}</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.8 }}>{cnt}</span>
-                  </button>
-                );
-              })}
+
+            <div className={`mobile-filter-body ${isDistrictOpen ? 'is-open' : ''}`} style={{ marginTop: isDistrictOpen ? '10px' : 0 }}>
+              <div style={{ position: 'relative', marginBottom: '10px' }}>
+                <Search size={13} color="#575753" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
+                <input
+                  type="text"
+                  placeholder="Filter district..."
+                  value={districtSearch}
+                  onChange={(e) => setDistrictSearch(e.target.value)}
+                  style={{ paddingLeft: '30px', height: '36px', fontSize: '13px' }}
+                />
+              </div>
+              <div style={{ maxHeight: '360px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedDistrict('All'); setIsDistrictOpen(false); }}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    padding: '9px 10px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    fontSize: '13px',
+                    fontFamily: 'var(--font-sans)',
+                    fontWeight: selectedDistrict === 'All' ? 700 : 500,
+                    backgroundColor: selectedDistrict === 'All' ? 'var(--ink-black)' : 'transparent',
+                    color: selectedDistrict === 'All' ? '#FFFFFF' : 'var(--ink-charcoal)'
+                  }}
+                >
+                  <span>All Districts</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.8 }}>{seats.length}</span>
+                </button>
+                {filteredDistricts.map(([dist, cnt]) => {
+                  const active = selectedDistrict === dist;
+                  return (
+                    <button
+                      key={dist}
+                      type="button"
+                      onClick={() => { setSelectedDistrict(dist); setIsDistrictOpen(false); }}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        padding: '9px 10px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                        fontSize: '13px',
+                        fontFamily: 'var(--font-sans)',
+                        fontWeight: active ? 700 : 500,
+                        backgroundColor: active ? 'var(--ink-black)' : 'transparent',
+                        color: active ? '#FFFFFF' : 'var(--ink-charcoal)'
+                      }}
+                    >
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: '6px' }}>{dist}</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.8 }}>{cnt}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </aside>
 
           {/* RIGHT CONSTITUENCY PANEL */}
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '14px', flexWrap: 'wrap', gap: '12px' }}>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <div className="mobile-scroll-tabs">
                 <button
                   type="button"
                   onClick={() => setFilterMode('ALL')}
@@ -377,15 +397,15 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                 </button>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px', maxWidth: '100%' }}>
-                <div style={{ position: 'relative', width: '280px', maxWidth: '100%' }}>
+              <div className="responsive-search-box" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '8px', width: '280px', maxWidth: '100%' }}>
+                <div style={{ position: 'relative', width: '100%' }}>
                   <Search size={14} color="#575753" style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)' }} />
                   <input
                     type="text"
                     placeholder="Search seat or candidate..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{ paddingLeft: '34px', height: '36px' }}
+                    style={{ paddingLeft: '34px', height: '38px' }}
                   />
                 </div>
               </div>
@@ -396,7 +416,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                 NO MATCHING CONSTITUENCIES
               </div>
             ) : viewMode === 'grid' ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
                 {filteredSeats.map((s) => {
                   const incParty = s.lastCycleParty || 'IND';
                   const incColor = getVibrantPartyColor(incParty);

@@ -393,7 +393,7 @@ export default function KalyanDombivliMunicipal({ onNavigate }) {
 
         {/* Search + Party Filter Strip */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px', paddingBottom: '14px', borderBottom: '1px solid var(--rule-light)' }}>
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          <div className="mobile-scroll-tabs">
             <button
               type="button"
               onClick={() => setPartyFilter('ALL')}
@@ -415,7 +415,7 @@ export default function KalyanDombivliMunicipal({ onNavigate }) {
             ))}
           </div>
 
-          <div style={{ position: 'relative', width: '260px', maxWidth: '100%' }}>
+          <div className="responsive-search-box" style={{ position: 'relative', width: '260px', maxWidth: '100%' }}>
             <Search size={13} color="#575753" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
             <input
               type="text"
@@ -432,7 +432,7 @@ export default function KalyanDombivliMunicipal({ onNavigate }) {
             NO MATCHING WARDS
           </div>
         ) : viewMode === 'panels' ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '14px' }}>
             {groupedWards.map(([groupLabel, items]) => (
               <div
                 key={groupLabel}

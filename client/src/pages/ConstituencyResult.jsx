@@ -949,7 +949,7 @@ export default function ConstituencyResult({ year, stateSlug, constituencySlug, 
       {/* Matched Representative Dossiers */}
       {matchedLeaders.length > 0 && (
         <section style={{ marginBottom: '24px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
             {matchedLeaders.map(leader => (
               <a
                 key={leader.id}

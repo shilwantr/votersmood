@@ -4,6 +4,8 @@ import { api } from '../api/client';
 import Search from 'lucide-react/dist/esm/icons/search';
 import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right';
 import ArrowLeft from 'lucide-react/dist/esm/icons/arrow-left';
+import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down';
+import ChevronUp from 'lucide-react/dist/esm/icons/chevron-up';
 import LayoutGrid from 'lucide-react/dist/esm/icons/layout-grid';
 import List from 'lucide-react/dist/esm/icons/list';
 import { getVibrantPartyColor } from '../utils/party_utils';
@@ -28,6 +30,7 @@ export default function ElectionYearDetail({ year, isLS = true, state = null, on
   const [selectedState, setSelectedState] = useState(state || 'All');
   const [selectedDistrict, setSelectedDistrict] = useState('All');
   const [districtSearch, setDistrictSearch] = useState('');
+  const [isIndexOpen, setIsIndexOpen] = useState(false);
   const [selectedParty, setSelectedParty] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode] = useState('table');
@@ -216,107 +219,40 @@ export default function ElectionYearDetail({ year, isLS = true, state = null, on
         </div>
       ) : (
         <div className="two-column-grid" style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '28px', alignItems: 'start' }}>
-          {/* LEFT INDEX SIDEBAR */}
-          <aside className="gazette-card" style={{ padding: '16px', borderTop: '2px solid var(--ink-black)' }}>
+          {/* LEFT INDEX SIDEBAR (Collapsible on mobile, auto-closes on selection) */}
+          <aside className="gazette-card" style={{ padding: '14px 16px', borderTop: '2px solid var(--ink-black)' }}>
             {isLS ? (
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--ink-black)', paddingBottom: '8px', marginBottom: '10px', borderBottom: '1px solid var(--rule-hairline)' }}>
+                <button
+                  type="button"
+                  className="mobile-filter-toggle"
+                  onClick={() => setIsIndexOpen((prev) => !prev)}
+                  aria-expanded={isIndexOpen}
+                >
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {`State / UT: ${selectedState === 'All' ? `All (${constituencies.length})` : selectedState}`}
+                  </span>
+                  {isIndexOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                </button>
+                <div className="desktop-filter-heading" style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--ink-black)', paddingBottom: '8px', marginBottom: '10px', borderBottom: '1px solid var(--rule-hairline)' }}>
                   INDEX BY STATE / UT
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', maxHeight: '70vh', overflowY: 'auto' }}>
-                  {states.map(s => {
-                    const cleanS = (s || '').replace(/_/g, ' ').trim().toLowerCase();
-                    const stateCount = s === 'All'
-                      ? constituencies.length
-                      : constituencies.filter(c => (c.state || '').replace(/_/g, ' ').trim().toLowerCase() === cleanS).length;
-                    const isSelected = selectedState.replace(/_/g, ' ').trim().toLowerCase() === cleanS;
-                    return (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => setSelectedState(s)}
-                        style={{
-                          textAlign: 'left',
-                          padding: '8px 10px',
-                          border: 'none',
-                          borderLeft: isSelected ? '3px solid var(--ink-black)' : '3px solid transparent',
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: '13.5px',
-                          fontWeight: isSelected ? 800 : 500,
-                          cursor: 'pointer',
-                          backgroundColor: isSelected ? 'var(--paper-tint)' : 'transparent',
-                          color: 'var(--ink-black)',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center'
-                        }}
-                      >
-                        <span>{s}</span>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-pewter)' }}>{stateCount}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : (
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '8px', marginBottom: '10px', borderBottom: '1px solid var(--rule-hairline)' }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em' }}>
-                    INDEX BY DISTRICT
-                  </span>
-                  {districts.length > 0 && (
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--ink-pewter)' }}>
-                      {districts.length}
-                    </span>
-                  )}
-                </div>
-
-                {districts.length > 8 && (
-                  <div style={{ marginBottom: '10px' }}>
-                    <input
-                      type="text"
-                      placeholder="Filter district..."
-                      value={districtSearch}
-                      onChange={(e) => setDistrictSearch(e.target.value)}
-                      style={{ fontSize: '12px', padding: '6px 10px' }}
-                    />
-                  </div>
-                )}
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', maxHeight: '70vh', overflowY: 'auto' }}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDistrict('All')}
-                    style={{
-                      textAlign: 'left',
-                      padding: '8px 10px',
-                      border: 'none',
-                      borderLeft: selectedDistrict === 'All' ? '3px solid var(--ink-black)' : '3px solid transparent',
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '13.5px',
-                      fontWeight: selectedDistrict === 'All' ? 800 : 500,
-                      cursor: 'pointer',
-                      backgroundColor: selectedDistrict === 'All' ? 'var(--paper-tint)' : 'transparent',
-                      color: 'var(--ink-black)',
-                      display: 'flex',
-                      justifyContent: 'space-between'
-                    }}
-                  >
-                    <span>All Districts</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-pewter)' }}>{scopedConstituencies.length}</span>
-                  </button>
-                  {districts
-                    .filter(([d]) => !districtSearch || d.toLowerCase().includes(districtSearch.toLowerCase()))
-                    .map(([district, count]) => {
-                      const isSelected = selectedDistrict === district;
+                <div className={`mobile-filter-body ${isIndexOpen ? 'is-open' : ''}`} style={{ marginTop: isIndexOpen ? '10px' : 0 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', maxHeight: '52vh', overflowY: 'auto' }}>
+                    {states.map(s => {
+                      const cleanS = (s || '').replace(/_/g, ' ').trim().toLowerCase();
+                      const stateCount = s === 'All'
+                        ? constituencies.length
+                        : constituencies.filter(c => (c.state || '').replace(/_/g, ' ').trim().toLowerCase() === cleanS).length;
+                      const isSelected = selectedState.replace(/_/g, ' ').trim().toLowerCase() === cleanS;
                       return (
                         <button
-                          key={district}
+                          key={s}
                           type="button"
-                          onClick={() => setSelectedDistrict(isSelected ? 'All' : district)}
+                          onClick={() => { setSelectedState(s); setIsIndexOpen(false); }}
                           style={{
                             textAlign: 'left',
-                            padding: '8px 10px',
+                            padding: '9px 10px',
                             border: 'none',
                             borderLeft: isSelected ? '3px solid var(--ink-black)' : '3px solid transparent',
                             fontFamily: 'var(--font-serif)',
@@ -330,11 +266,104 @@ export default function ElectionYearDetail({ year, isLS = true, state = null, on
                             alignItems: 'center'
                           }}
                         >
-                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: '6px' }}>{district}</span>
-                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-pewter)', flexShrink: 0 }}>{count}</span>
+                          <span>{s}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-pewter)' }}>{stateCount}</span>
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <button
+                  type="button"
+                  className="mobile-filter-toggle"
+                  onClick={() => setIsIndexOpen((prev) => !prev)}
+                  aria-expanded={isIndexOpen}
+                >
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {`District: ${selectedDistrict === 'All' ? `All Districts (${scopedConstituencies.length})` : `${selectedDistrict} (${districtScopedConstituencies.length})`}`}
+                  </span>
+                  {isIndexOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                </button>
+                <div className="desktop-filter-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '8px', marginBottom: '10px', borderBottom: '1px solid var(--rule-hairline)' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em' }}>
+                    INDEX BY DISTRICT
+                  </span>
+                  {districts.length > 0 && (
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--ink-pewter)' }}>
+                      {districts.length}
+                    </span>
+                  )}
+                </div>
+
+                <div className={`mobile-filter-body ${isIndexOpen ? 'is-open' : ''}`} style={{ marginTop: isIndexOpen ? '10px' : 0 }}>
+                  {districts.length > 8 && (
+                    <div style={{ marginBottom: '10px' }}>
+                      <input
+                        type="text"
+                        placeholder="Filter district..."
+                        value={districtSearch}
+                        onChange={(e) => setDistrictSearch(e.target.value)}
+                        style={{ fontSize: '13px', padding: '7px 10px' }}
+                      />
+                    </div>
+                  )}
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', maxHeight: '52vh', overflowY: 'auto' }}>
+                    <button
+                      type="button"
+                      onClick={() => { setSelectedDistrict('All'); setIsIndexOpen(false); }}
+                      style={{
+                        textAlign: 'left',
+                        padding: '9px 10px',
+                        border: 'none',
+                        borderLeft: selectedDistrict === 'All' ? '3px solid var(--ink-black)' : '3px solid transparent',
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '13.5px',
+                        fontWeight: selectedDistrict === 'All' ? 800 : 500,
+                        cursor: 'pointer',
+                        backgroundColor: selectedDistrict === 'All' ? 'var(--paper-tint)' : 'transparent',
+                        color: 'var(--ink-black)',
+                        display: 'flex',
+                        justifyContent: 'space-between'
+                      }}
+                    >
+                      <span>All Districts</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-pewter)' }}>{scopedConstituencies.length}</span>
+                    </button>
+                    {districts
+                      .filter(([d]) => !districtSearch || d.toLowerCase().includes(districtSearch.toLowerCase()))
+                      .map(([district, count]) => {
+                        const isSelected = selectedDistrict === district;
+                        return (
+                          <button
+                            key={district}
+                            type="button"
+                            onClick={() => { setSelectedDistrict(isSelected ? 'All' : district); setIsIndexOpen(false); }}
+                            style={{
+                              textAlign: 'left',
+                              padding: '9px 10px',
+                              border: 'none',
+                              borderLeft: isSelected ? '3px solid var(--ink-black)' : '3px solid transparent',
+                              fontFamily: 'var(--font-serif)',
+                              fontSize: '13.5px',
+                              fontWeight: isSelected ? 800 : 500,
+                              cursor: 'pointer',
+                              backgroundColor: isSelected ? 'var(--paper-tint)' : 'transparent',
+                              color: 'var(--ink-black)',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center'
+                            }}
+                          >
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: '6px' }}>{district}</span>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-pewter)', flexShrink: 0 }}>{count}</span>
+                          </button>
+                        );
+                      })}
+                  </div>
                 </div>
               </div>
             )}
@@ -363,7 +392,7 @@ export default function ElectionYearDetail({ year, isLS = true, state = null, on
                 )}
               </div>
 
-              <div style={{ position: 'relative', width: '280px', maxWidth: '100%' }}>
+              <div className="responsive-search-box" style={{ position: 'relative', width: '280px', maxWidth: '100%' }}>
                 <Search size={15} color="#575753" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="text"
@@ -421,7 +450,7 @@ export default function ElectionYearDetail({ year, isLS = true, state = null, on
                 No constituencies matched your active filter selection.
               </div>
             ) : viewMode === 'grid' ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: '18px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '18px' }}>
                 {filtered.map(c => {
                   const winnerName = c.winner || c.candidates?.[0]?.name || 'Unknown';
                   const partyName = c.party || c.candidates?.[0]?.party || 'IND';

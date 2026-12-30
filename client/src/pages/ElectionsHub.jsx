@@ -543,7 +543,7 @@ export default function ElectionsHub({
                       <ChevronDown size={14} />
                     </button>
                     {yearDropdownOpen && (
-                      <div style={{ position: 'absolute', top: 'calc(100% + 2px)', left: 0, width: '170px', backgroundColor: 'var(--paper-sheet)', border: '1px solid var(--ink-black)', borderTop: '3px solid var(--ink-black)', boxShadow: 'var(--shadow-dropdown)', maxHeight: '280px', overflowY: 'auto', zIndex: 100 }} className="hide-scroll">
+                      <div className="election-dropdown-menu hide-scroll" style={{ position: 'absolute', top: 'calc(100% + 2px)', left: 0, width: '170px', backgroundColor: 'var(--paper-sheet)', border: '1px solid var(--ink-black)', borderTop: '3px solid var(--ink-black)', boxShadow: 'var(--shadow-dropdown)', maxHeight: '280px', overflowY: 'auto', zIndex: 100 }}>
                         {availableYearsAS.map(y => (
                           <div
                             key={y}
@@ -582,7 +582,7 @@ export default function ElectionsHub({
                       <ChevronDown size={14} />
                     </button>
                     {stateDropdownOpen && (
-                      <div style={{ position: 'absolute', top: 'calc(100% + 2px)', right: 0, minWidth: '270px', backgroundColor: 'var(--paper-sheet)', border: '1px solid var(--ink-black)', borderTop: '3px solid var(--ink-black)', boxShadow: 'var(--shadow-dropdown)', maxHeight: '320px', overflowY: 'auto', zIndex: 100 }} className="hide-scroll">
+                      <div className="election-dropdown-menu election-dropdown-menu-right hide-scroll" style={{ position: 'absolute', top: 'calc(100% + 2px)', right: 0, minWidth: '270px', backgroundColor: 'var(--paper-sheet)', border: '1px solid var(--ink-black)', borderTop: '3px solid var(--ink-black)', boxShadow: 'var(--shadow-dropdown)', maxHeight: '320px', overflowY: 'auto', zIndex: 100 }}>
                         {availableStatesForYear.length > 0 && (
                           <div>
                             <div style={{ padding: '8px 12px', fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--ink-pewter)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', backgroundColor: 'var(--paper-tint)' }}>
@@ -1049,7 +1049,7 @@ export default function ElectionsHub({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
               gap: '18px',
               marginBottom: '36px'
             }}
@@ -1136,7 +1136,7 @@ export default function ElectionsHub({
                 </a>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 270px), 1fr))', gap: '14px' }}>
                 {sittingLeaders.map(leader => {
                   const photo = leader.profilePhoto || leader.photoURL || 'https://www.opinar.in/og-image.jpg';
                   return (

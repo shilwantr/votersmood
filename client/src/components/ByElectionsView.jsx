@@ -176,7 +176,7 @@ export default function ByElectionsView({ defaultLevel = 'ALL', onSelectByElecti
           />
         </div>
 
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+        <div className="mobile-scroll-tabs">
           {[
             { id: 'ALL', label: 'All Chambers' },
             { id: 'LOK_SABHA', label: 'Lok Sabha' },
@@ -194,7 +194,7 @@ export default function ByElectionsView({ defaultLevel = 'ALL', onSelectByElecti
           ))}
         </div>
 
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+        <div className="mobile-scroll-tabs">
           {[
             { id: 'ALL', label: 'All Status' },
             { id: 'RESULT', label: 'Declared' },
@@ -218,7 +218,7 @@ export default function ByElectionsView({ defaultLevel = 'ALL', onSelectByElecti
           No special by-elections match your current filter selection.
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '18px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '18px' }}>
           {filteredList.map(bp => {
             const isResult = bp.status === 'RESULT' && bp.result;
             const isCounting = bp.status === 'COUNTING';

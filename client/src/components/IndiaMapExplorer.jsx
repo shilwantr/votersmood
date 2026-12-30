@@ -756,28 +756,17 @@ export default function IndiaMapExplorer({ initialLayer = 'ls', defaultState = '
 
   return (
     <div
+      className={fullScreen ? 'atlas-shell-fullscreen' : undefined}
       style={{
         width: '100%',
         margin: 0,
         padding: 0,
-        backgroundColor: '#F4F6F9',
-        ...(fullScreen ? { height: 'calc(100vh - 68px)', display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {})
+        backgroundColor: '#F4F6F9'
       }}
     >
-      {/* FLUSH UPPER FILTER BAR (Touches Navbar directly, zero extra borders) */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '6px',
-          padding: '5px 14px',
-          backgroundColor: 'var(--paper-sheet)',
-          borderBottom: '1px solid var(--rule-light)'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px' }}>
+      {/* FLUSH UPPER FILTER BAR (Scrollable single row on mobile) */}
+      <div className="atlas-toolbar">
+        <div className="atlas-toolbar-layers">
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9.5px', fontWeight: 700, color: 'var(--ink-pewter)', letterSpacing: '0.07em', marginRight: '2px' }}>
             POLITICAL:
           </span>
@@ -1042,7 +1031,7 @@ export default function IndiaMapExplorer({ initialLayer = 'ls', defaultState = '
             fontSize: '10px',
             color: 'var(--ink-charcoal)',
             pointerEvents: 'none',
-            maxWidth: '340px'
+            maxWidth: 'min(340px, calc(100% - 76px))'
           }}
         >
           {LAYER_CONFIG[baseLayer].kind === 'political' || showMunicipal ? (

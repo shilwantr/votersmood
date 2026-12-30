@@ -914,9 +914,104 @@ table {
   .two-column-grid {
     grid-template-columns: 1fr !important;
   }
+  .two-column-grid > aside {
+    position: static !important;
+    top: auto !important;
+  }
   .three-column-broadsheet {
     grid-template-columns: 1fr !important;
   }
+  .mobile-filter-toggle {
+    display: flex !important;
+  }
+  .mobile-filter-body {
+    display: none !important;
+  }
+  .mobile-filter-body.is-open {
+    display: block !important;
+  }
+  .mobile-filter-body-flex {
+    display: none !important;
+  }
+  .mobile-filter-body-flex.is-open {
+    display: flex !important;
+  }
+  .desktop-filter-heading {
+    display: none !important;
+  }
+}
+
+.mobile-filter-toggle {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--paper-sheet);
+  border: 1px solid var(--ink-black);
+  border-radius: 0;
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.mobile-filter-toggle:hover {
+  background-color: var(--paper-tint);
+}
+
+.desktop-filter-heading {
+  display: block;
+}
+
+.mobile-filter-body {
+  display: block;
+}
+
+.mobile-filter-body-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+/* Atlas Map responsive shell & toolbar */
+.atlas-shell-fullscreen {
+  height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.atlas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 14px;
+  background-color: var(--paper-sheet);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.atlas-toolbar-layers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Scrollable chip bars on small screens */
+.mobile-scroll-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 960px) {
@@ -926,6 +1021,89 @@ table {
 }
 
 @media (max-width: 768px) {
+  .atlas-shell-fullscreen {
+    height: calc(100dvh - 154px) !important;
+    min-height: 420px;
+  }
+  .atlas-toolbar {
+    padding: 6px 10px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .atlas-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .atlas-toolbar-layers {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0;
+  }
+  .mobile-scroll-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .mobile-scroll-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-scroll-tabs > * {
+    flex-shrink: 0;
+  }
+  .election-dropdown-container {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.35fr !important;
+    gap: 8px !important;
+  }
+  .election-dropdown-container .btn-secondary {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 10px !important;
+    font-size: 10.5px !important;
+  }
+  .election-dropdown-menu {
+    left: 0 !important;
+    right: auto !important;
+    min-width: 0 !important;
+    width: min(290px, calc(100vw - 28px)) !important;
+    max-width: calc(100vw - 28px) !important;
+  }
+  .election-dropdown-menu-right {
+    left: auto !important;
+    right: 0 !important;
+  }
+  .mun-command-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .mun-command-search {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .mun-command-select {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+  }
+  .responsive-search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="url"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
   .container {
     padding: 0 16px !important;
   }

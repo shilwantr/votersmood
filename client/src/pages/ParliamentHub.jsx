@@ -139,7 +139,7 @@ export default function ParliamentHub() {
             style={{ flex: '1 1 280px', maxWidth: '460px' }}
           />
           {activeTab === 'bills' && (
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            <div className="mobile-scroll-tabs">
               {[
                 { id: 'ALL', label: 'All Chambers' },
                 { id: 'CENTRAL', label: 'Union Parliament' },
@@ -237,7 +237,7 @@ export default function ParliamentHub() {
           })}
         </div>
       ) : activeTab === 'speeches' ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '18px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '18px' }}>
           {filteredSpeeches.map((sp) => {
             return (
               <article key={sp.id} className="gazette-card" style={{ padding: '22px', borderTop: `3px solid ${getVibrantPartyColor(sp.party)}`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '14px' }}>
@@ -278,7 +278,7 @@ export default function ParliamentHub() {
               Under Articles 169 &amp; 171 of the Constitution of India, six states maintain an Upper Chamber (Vidhan Parishad) constituted across five electoral colleges: Legislative Assembly Members (1/3rd), Local Authorities (1/3rd), Graduates (1/12th), Teachers (1/12th), and Gubernatorial Nominations (1/6th).
             </p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: '18px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '18px' }}>
             {(data.mlcCouncils || []).map((mlc) => (
               <div key={mlc.slug} className="gazette-card" style={{ padding: '22px', borderTop: '2px solid var(--ink-black)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>

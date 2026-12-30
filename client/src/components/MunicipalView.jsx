@@ -238,7 +238,7 @@ export default function MunicipalView() {
       <div className="gazette-card" style={{ padding: '12px 14px', marginBottom: '18px', borderTop: '3px solid var(--ink-black)' }}>
         <div className="mun-command-bar">
           {/* 1. Search Input */}
-          <div style={{ position: 'relative', flex: '1 1 320px', minWidth: '200px' }}>
+          <div className="mun-command-search" style={{ position: 'relative', flex: '1 1 320px', minWidth: '200px' }}>
             <Search size={14} color="#575753" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
             <input
               type="text"
@@ -272,6 +272,7 @@ export default function MunicipalView() {
 
           {/* 2. Deduplicated State Dropdown */}
           <select
+            className="mun-command-select"
             value={selectedState}
             onChange={(e) => setSelectedState(e.target.value)}
             aria-label="Filter by state"
@@ -285,6 +286,7 @@ export default function MunicipalView() {
 
           {/* 3. Body Type Dropdown */}
           <select
+            className="mun-command-select"
             value={selectedTier}
             onChange={(e) => setSelectedTier(e.target.value)}
             aria-label="Filter by body type"

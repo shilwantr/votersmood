@@ -371,7 +371,7 @@ export default function LeaderDetail({ leaderId, onBack, openRegisterModal }) {
             <div className="broadsheet-section-header">
               <h3 className="broadsheet-section-title">Archival Notes &amp; Reference Questions</h3>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
               <div style={{ background: 'var(--paper-tint)', border: '1px solid var(--rule-hairline)', padding: '16px' }}>
                 <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '15.5px', fontWeight: 800, margin: '0 0 6px 0', color: 'var(--ink-black)' }}>
                   Which constituency does {leader.name} represent?

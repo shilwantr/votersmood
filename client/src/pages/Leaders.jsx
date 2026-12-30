@@ -5,6 +5,8 @@ import { STATES, PARTIES, LEADER_TYPES } from '../../../server/data/states';
 import LeaderCard from '../components/LeaderCard';
 import { LeaderSkeleton } from '../components/Skeleton';
 import EmptyState from '../components/EmptyState';
+import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down';
+import ChevronUp from 'lucide-react/dist/esm/icons/chevron-up';
 import initialLeaders from '../data/initial_leaders.json';
 
 export default function Leaders({ onSelectLeader }) {
@@ -19,6 +21,8 @@ export default function Leaders({ onSelectLeader }) {
   });
   const [partyFilter, setPartyFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const activeFilterCount = [stateFilter, partyFilter, typeFilter].filter(Boolean).length;
 
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -162,15 +166,15 @@ export default function Leaders({ onSelectLeader }) {
         </div>
       </header>
 
-      {/* REGISTER FILTER LEDGER */}
-      <div className="gazette-card" style={{ padding: '16px 20px', marginBottom: '26px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-        <div style={{ position: 'relative', flex: 2, minWidth: '220px' }}>
+      {/* REGISTER FILTER LEDGER (Search always visible; dropdown filters collapse on mobile) */}
+      <div className="gazette-card" style={{ padding: '14px 16px', marginBottom: '26px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ position: 'relative', width: '100%' }}>
           <input
             type="text"
             placeholder="Search register by representative name or constituency..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            style={{ width: '100%' }}
+            style={{ width: '100%', paddingRight: searchInput ? '32px' : undefined }}
           />
           {searchInput && (
             <button
@@ -183,41 +187,53 @@ export default function Leaders({ onSelectLeader }) {
           )}
         </div>
 
-        <select value={stateFilter} onChange={(e) => setStateFilter(e.target.value)} style={{ flex: 1, minWidth: '150px' }}>
-          <option value="">All States &amp; UTs</option>
-          {STATES.map(s => (
-            <option key={s.code} value={s.name}>{s.name.toUpperCase()}</option>
-          ))}
-        </select>
+        <button
+          type="button"
+          className="mobile-filter-toggle"
+          onClick={() => setIsFiltersOpen((prev) => !prev)}
+          aria-expanded={isFiltersOpen}
+        >
+          <span>{`Filters${activeFilterCount > 0 ? ` (${activeFilterCount} Active)` : ''}`}</span>
+          {isFiltersOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+        </button>
 
-        <select value={partyFilter} onChange={(e) => setPartyFilter(e.target.value)} style={{ flex: 1, minWidth: '140px' }}>
-          <option value="">All Political Parties</option>
-          {Object.keys(PARTIES).map(p => (
-            <option key={p} value={p}>{p}</option>
-          ))}
-        </select>
+        <div className={`mobile-filter-body-flex ${isFiltersOpen ? 'is-open' : ''}`} style={{ width: '100%' }}>
+          <select value={stateFilter} onChange={(e) => { setStateFilter(e.target.value); setIsFiltersOpen(false); }} style={{ flex: '1 1 160px', minWidth: 0 }}>
+            <option value="">All States &amp; UTs</option>
+            {STATES.map(s => (
+              <option key={s.code} value={s.name}>{s.name.toUpperCase()}</option>
+            ))}
+          </select>
 
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} style={{ flex: 1, minWidth: '140px' }}>
-          <option value="">All Chambers</option>
-          {Object.keys(LEADER_TYPES).map(t => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
+          <select value={partyFilter} onChange={(e) => { setPartyFilter(e.target.value); setIsFiltersOpen(false); }} style={{ flex: '1 1 150px', minWidth: 0 }}>
+            <option value="">All Political Parties</option>
+            {Object.keys(PARTIES).map(p => (
+              <option key={p} value={p}>{p}</option>
+            ))}
+          </select>
 
-        {(searchInput || stateFilter || partyFilter || typeFilter) && (
-          <button
-            type="button"
-            onClick={() => { setSearchInput(''); setDebouncedSearch(''); setStateFilter(''); setPartyFilter(''); setTypeFilter(''); }}
-            className="btn-secondary"
-          >
-            Reset
-          </button>
-        )}
+          <select value={typeFilter} onChange={(e) => { setTypeFilter(e.target.value); setIsFiltersOpen(false); }} style={{ flex: '1 1 150px', minWidth: 0 }}>
+            <option value="">All Chambers</option>
+            {Object.keys(LEADER_TYPES).map(t => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+
+          {(searchInput || stateFilter || partyFilter || typeFilter) && (
+            <button
+              type="button"
+              onClick={() => { setSearchInput(''); setDebouncedSearch(''); setStateFilter(''); setPartyFilter(''); setTypeFilter(''); setIsFiltersOpen(false); }}
+              className="btn-secondary"
+            >
+              Reset
+            </button>
+          )}
+        </div>
       </div>
 
       {/* DIRECTORY GRID */}
       {loading && leaders.length === 0 ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
           <LeaderSkeleton />
           <LeaderSkeleton />
           <LeaderSkeleton />
@@ -232,7 +248,7 @@ export default function Leaders({ onSelectLeader }) {
         />
       ) : (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
             {leaders.map(leader => (
               <LeaderCard key={leader.id} leader={leader} onSelect={onSelectLeader} />
             ))}

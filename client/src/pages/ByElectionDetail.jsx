@@ -119,7 +119,7 @@ export default function ByElectionDetail({ stateSlug, constituencySlug, onBack }
 
       {/* WINNER & RUNNER-UP TWO-COLUMN LEDGER */}
       {isResult && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px', marginBottom: '28px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '18px', marginBottom: '28px' }}>
           <div className="gazette-card" style={{ padding: '22px 24px', borderTop: `4px solid ${winnerAccent}` }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: winnerAccent }}>
