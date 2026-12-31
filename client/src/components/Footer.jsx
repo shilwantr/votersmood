@@ -1,6 +1,8 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer({ onNavigatePath }) {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   const handleInternalLink = (e, path) => {
@@ -37,7 +39,7 @@ export default function Footer({ onNavigatePath }) {
           }}
         >
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '18px', fontWeight: 900, letterSpacing: '-0.02em' }}>
-            THE OPINAR GAZETTE
+            {t('footerBrand')}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '14px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--ink-slate)' }}>
             <a
@@ -45,7 +47,7 @@ export default function Footer({ onNavigatePath }) {
               onClick={(e) => handleInternalLink(e, '/privacy-policy')}
               style={{ color: 'var(--ink-black)', textDecoration: 'underline', fontWeight: 600 }}
             >
-              Privacy Policy &amp; Terms
+              {t('privacyTerms')}
             </a>
             <span>© {year} OPINAR GAZETTE · INDEPENDENT CIVIC ARCHIVE</span>
           </div>
@@ -53,12 +55,12 @@ export default function Footer({ onNavigatePath }) {
 
         {/* Row 2: Mandatory Non-Affiliation Disclaimer */}
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--ink-charcoal)', lineHeight: 1.55 }}>
-          <strong>DISCLAIMER:</strong> Opinar is an independent civic information platform and <strong>does not represent any government entity</strong>, nor is it affiliated with the Election Commission of India or Parliament of India.
+          <strong>{t('disclaimerLabel')}</strong> {t('disclaimerText')}
         </div>
 
         {/* Row 3: Official Public Sources */}
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--ink-slate)', lineHeight: 1.55 }}>
-          <strong>OFFICIAL PUBLIC SOURCES:</strong>{' '}
+          <strong>{t('officialSources')}</strong>{' '}
           <a href="https://www.eci.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink-black)', textDecoration: 'underline' }}>eci.gov.in</a>
           {' · '}
           <a href="https://results.eci.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink-black)', textDecoration: 'underline' }}>results.eci.gov.in</a>

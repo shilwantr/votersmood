@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { api } from '../api/client';
 import AvatarSelectionModal from './AvatarSelectionModal';
 import ProfileModal from './ProfileModal';
@@ -100,6 +101,7 @@ export default function Navbar({
   openRegisterModal: propOpenRegisterModal
 }) {
   const { user, userProfile, logout, isAdmin, openRegisterModal: contextOpenRegisterModal } = useAuth();
+  const { lang, setLang, t } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileElectionsOpen, setMobileElectionsOpen] = useState(false);
   const [avatarModalOpen, setAvatarModalOpen] = useState(false);
@@ -312,7 +314,7 @@ export default function Navbar({
             aria-label="The Opinar — Home"
           >
             <img src={opinarLogo} alt="" width="24" height="21" style={{ height: '21px', width: 'auto', objectFit: 'contain' }} />
-            <span className="masthead-brand-text">The Opinar</span>
+            <span className="masthead-brand-text">{t('brand')}</span>
           </button>
 
           {/* Desktop Core Navigation Links + Live 2027 */}
@@ -322,28 +324,28 @@ export default function Navbar({
               onClick={() => navigateTo('/', 'discussions')}
               className={`masthead-link ${activeTab === 'discussions' ? 'is-active' : ''}`}
             >
-              Front Page
+              {t('navFront')}
             </button>
             <button
               type="button"
               onClick={() => navigateTo('/elections/lok-sabha', 'elections')}
               className={`masthead-link ${isElectionsActive ? 'is-active' : ''}`}
             >
-              Elections
+              {t('navElections')}
             </button>
             <button
               type="button"
               onClick={() => navigateTo('/parliament', 'parliament')}
               className={`masthead-link ${activeTab === 'parliament' ? 'is-active' : ''}`}
             >
-              Parliament
+              {t('navParliament')}
             </button>
             <button
               type="button"
               onClick={() => navigateTo('/polls', 'polls')}
               className={`masthead-link ${isPollsActive ? 'is-active' : ''}`}
             >
-              Polls
+              {t('navPolls')}
             </button>
             <button
               type="button"
@@ -352,12 +354,32 @@ export default function Navbar({
               title="Live Election Update 2027"
             >
               <Live2027Icon size={26} />
-              <span>Live 2027</span>
+              <span>{t('navLive2027')}</span>
             </button>
           </nav>
 
-          {/* Desktop Actions: Profile / Register (search hidden for now) */}
+          {/* Desktop Actions: Language Toggle + Profile / Register */}
           <div className="masthead-actions">
+            <div className="lang-toggle" role="group" aria-label="Language switch">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`lang-toggle-btn ${lang === 'en' ? 'is-active' : ''}`}
+                aria-pressed={lang === 'en'}
+                title="English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                className={`lang-toggle-btn ${lang === 'hi' ? 'is-active' : ''}`}
+                aria-pressed={lang === 'hi'}
+                title="हिन्दी"
+              >
+                हिं
+              </button>
+            </div>
             {user ? (
               <div ref={dropdownRef} style={{ position: 'relative' }}>
                 <button
@@ -451,13 +473,33 @@ export default function Navbar({
                 onClick={handleRegisterClick}
                 className="masthead-register-btn"
               >
-                Register
+                {t('navRegister')}
               </button>
             )}
           </div>
 
-          {/* Mobile Controls: Profile Icon (replaces hamburger & search) */}
-          <div className="masthead-mobile-controls">
+          {/* Mobile Controls: Compact EN/हिं Toggle + Profile Icon */}
+          <div className="masthead-mobile-controls" style={{ gap: '8px' }}>
+            <div className="lang-toggle" role="group" aria-label="Language switch">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`lang-toggle-btn ${lang === 'en' ? 'is-active' : ''}`}
+                aria-pressed={lang === 'en'}
+                title="English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                className={`lang-toggle-btn ${lang === 'hi' ? 'is-active' : ''}`}
+                aria-pressed={lang === 'hi'}
+                title="हिन्दी"
+              >
+                हिं
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -491,22 +533,22 @@ export default function Navbar({
           const viewParam = params.get('view');
           const subTabs = isElectionsActive
             ? [
-                { id: 'LOK_SABHA', label: 'Lok Sabha', path: '/elections/lok-sabha', active: activeTab !== 'by-election-detail' && electionCategory === 'LOK_SABHA' },
-                { id: 'ASSEMBLY', label: 'State Assembly', path: '/elections/state', active: activeTab !== 'by-election-detail' && electionCategory === 'ASSEMBLY' },
-                { id: 'MAP', label: 'India Atlas', path: '/elections/map', active: activeTab !== 'by-election-detail' && electionCategory === 'MAP' },
-                { id: 'MUNICIPAL', label: 'Municipal', path: '/elections/municipal', active: activeTab !== 'by-election-detail' && electionCategory === 'MUNICIPAL' },
-                { id: 'PANCHAYAT', label: 'Panchayati Raj', path: '/elections/panchayats', active: activeTab !== 'by-election-detail' && electionCategory === 'PANCHAYAT' },
-                { id: 'BY_ELECTION', label: 'By-Elections', path: '/elections/by-elections', active: activeTab === 'by-election-detail' || electionCategory === 'BY_ELECTION' }
+                { id: 'LOK_SABHA', label: t('subLokSabha'), path: '/elections/lok-sabha', active: activeTab !== 'by-election-detail' && electionCategory === 'LOK_SABHA' },
+                { id: 'ASSEMBLY', label: t('subAssembly'), path: '/elections/state', active: activeTab !== 'by-election-detail' && electionCategory === 'ASSEMBLY' },
+                { id: 'MAP', label: t('subAtlas'), path: '/elections/map', active: activeTab !== 'by-election-detail' && electionCategory === 'MAP' },
+                { id: 'MUNICIPAL', label: t('subMunicipal'), path: '/elections/municipal', active: activeTab !== 'by-election-detail' && electionCategory === 'MUNICIPAL' },
+                { id: 'PANCHAYAT', label: t('subPanchayat'), path: '/elections/panchayats', active: activeTab !== 'by-election-detail' && electionCategory === 'PANCHAYAT' },
+                { id: 'BY_ELECTION', label: t('subByElections'), path: '/elections/by-elections', active: activeTab === 'by-election-detail' || electionCategory === 'BY_ELECTION' }
               ]
             : activeTab === 'parliament'
             ? [
-                { id: 'bills', label: 'Bills & Referendum', path: '/parliament', active: !tabParam || tabParam === 'bills' },
-                { id: 'speeches', label: 'Floor Speeches', path: '/parliament?tab=speeches', active: tabParam === 'speeches' },
-                { id: 'mlc', label: 'Vidhan Parishad (MLCs)', path: '/parliament?tab=mlc', active: tabParam === 'mlc' || locPath.includes('mlc') }
+                { id: 'bills', label: t('subBills'), path: '/parliament', active: !tabParam || tabParam === 'bills' },
+                { id: 'speeches', label: t('subSpeeches'), path: '/parliament?tab=speeches', active: tabParam === 'speeches' },
+                { id: 'mlc', label: t('subMlc'), path: '/parliament?tab=mlc', active: tabParam === 'mlc' || locPath.includes('mlc') }
               ]
             : [
-                { id: 'polls-live', label: 'Public Ballots', path: '/polls', active: activeTab === 'polls' && viewParam !== 'leaderboard' },
-                { id: 'polls-leaderboard', label: 'Standings', path: '/polls?view=leaderboard', active: activeTab === 'polls' && viewParam === 'leaderboard' }
+                { id: 'polls-live', label: t('subPublicBallots'), path: '/polls', active: activeTab === 'polls' && viewParam !== 'leaderboard' },
+                { id: 'polls-leaderboard', label: t('subStandings'), path: '/polls?view=leaderboard', active: activeTab === 'polls' && viewParam === 'leaderboard' }
               ];
           const fallbackTab = isElectionsActive ? 'elections' : (activeTab === 'parliament' ? 'parliament' : null);
 
@@ -681,10 +723,10 @@ export default function Navbar({
       {/* Mobile Bottom Navigation Bar */}
       <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
         {[
-          { id: 'discussions', label: 'Front', path: '/', icon: PulseIcon, active: activeTab === 'discussions' },
-          { id: 'elections', label: 'Elections', path: '/elections/lok-sabha', icon: PillarIcon, active: isElectionsActive },
-          { id: 'parliament', label: 'Bills', path: '/parliament', icon: BillIcon, active: activeTab === 'parliament' },
-          { id: 'polls', label: 'Polls', path: '/polls', icon: BallotIcon, active: isPollsActive }
+          { id: 'discussions', label: t('mobFront'), path: '/', icon: PulseIcon, active: activeTab === 'discussions' },
+          { id: 'elections', label: t('mobElections'), path: '/elections/lok-sabha', icon: PillarIcon, active: isElectionsActive },
+          { id: 'parliament', label: t('mobBills'), path: '/parliament', icon: BillIcon, active: activeTab === 'parliament' },
+          { id: 'polls', label: t('mobPolls'), path: '/polls', icon: BallotIcon, active: isPollsActive }
         ].map((item) => {
           const IconComp = item.icon;
           return (

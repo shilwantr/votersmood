@@ -6,6 +6,7 @@ import { getVibrantPartyColor } from '../utils/party_utils';
 import ElectionCarousel2027 from '../components/ElectionCarousel2027';
 import PartyBadge from '../components/PartyBadge';
 import AdSlot from '../components/AdSlot';
+import { useLanguage } from '../context/LanguageContext';
 
 const FALLBACK_2027_STATES = [
   { slug: 'goa', id: 'goa', state: 'Goa', expectedWindow: 'Feb 2027', approxDate: '2027-02-14', termEnds: '14 Mar 2027', assemblySeats: 40, incumbentParty: 'BJP', declaredSeats: 0 },
@@ -28,6 +29,7 @@ const DEFAULT_STATES_WITH_DAYS = FALLBACK_2027_STATES.map((s) => ({
 }));
 
 export default function Live2027Hub({ onSelectState }) {
+  const { t, stateName } = useLanguage();
   const [states, setStates] = useState(DEFAULT_STATES_WITH_DAYS);
   const [loading, setLoading] = useState(false);
 
@@ -72,13 +74,13 @@ export default function Live2027Hub({ onSelectState }) {
       <section style={{ marginTop: '36px' }}>
         <div className="broadsheet-section-header">
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap' }}>
-            <h2 className="broadsheet-section-title">Due in 2027</h2>
+            <h2 className="broadsheet-section-title">{t('dueIn2027')}</h2>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--ink-slate)', textTransform: 'uppercase' }}>
-              {`${states.length || 5} States · ${totalSeats || 690} Seats`}
+              {`${states.length || 5} ${t('statesLabel')} · ${totalSeats || 690} ${t('seats')}`}
             </span>
           </div>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, color: 'var(--ink-pewter)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-            {`${totalDeclaredSeats} / ${totalSeats || 690} Seats With Declared Candidates`}
+            {`${totalDeclaredSeats} / ${totalSeats || 690} ${t('seatsWithDeclared')}`}
           </span>
         </div>
 
@@ -91,11 +93,11 @@ export default function Live2027Hub({ onSelectState }) {
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--ink-black)', color: '#FFFFFF', fontFamily: 'var(--font-mono)', fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.09em' }}>
-                  <th style={{ padding: '13px 18px' }}>State</th>
-                  <th style={{ padding: '13px 18px' }}>Next Election</th>
-                  <th style={{ padding: '13px 18px' }}>Incumbent</th>
-                  <th style={{ padding: '13px 18px', textAlign: 'right' }}>Total Seats</th>
-                  <th style={{ padding: '13px 18px', textAlign: 'right' }}>Declared</th>
+                  <th style={{ padding: '13px 18px' }}>{t('colState')}</th>
+                  <th style={{ padding: '13px 18px' }}>{t('colNextElection')}</th>
+                  <th style={{ padding: '13px 18px' }}>{t('colIncumbent')}</th>
+                  <th style={{ padding: '13px 18px', textAlign: 'right' }}>{t('colTotalSeats')}</th>
+                  <th style={{ padding: '13px 18px', textAlign: 'right' }}>{t('colDeclared')}</th>
                   <th style={{ padding: '13px 18px', width: '40px' }} aria-hidden="true" />
                 </tr>
               </thead>
@@ -111,7 +113,7 @@ export default function Live2027Hub({ onSelectState }) {
                       onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                     >
                       <td style={{ padding: '15px 18px', fontFamily: 'var(--font-serif)', fontSize: '17px', fontWeight: 800, color: 'var(--ink-black)', borderLeft: `3px solid ${incColor}` }}>
-                        {st.state}
+                        {stateName(st.state)}
                       </td>
                       <td style={{ padding: '15px 18px' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>

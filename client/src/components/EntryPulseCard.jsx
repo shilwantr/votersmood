@@ -4,6 +4,7 @@ import { DEFAULT_2027_BASELINES, ELECTIONS_2027 } from '../data/elections2027';
 import { getPartyFlag } from '../utils/party_utils';
 import { api } from '../api/client';
 import { getCachedBootstrap, loadBootstrapOnce, updateBootstrapMeters } from '../utils/bootstrapCache';
+import { useLanguage } from '../context/LanguageContext';
 import yogiImg from '../assets/leaders/yogi-adityanath.jpg';
 import akhileshImg from '../assets/leaders/akhilesh-yadav.jpg';
 
@@ -92,6 +93,7 @@ function recordVariantTally(variant, choiceKey) {
 }
 
 export default function EntryPulseCard() {
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(() => shouldShowOverlay());
   const [variant] = useState(() => getOrAssignVariant());
   const [fadingOut, setFadingOut] = useState(false);
@@ -310,7 +312,7 @@ export default function EntryPulseCard() {
               onClick={() => handleVote(leftOption.key)}
               className={`entry-pulse-vote-btn ${choice === leftOption.key ? 'is-selected' : ''} ${choice && choice !== leftOption.key ? 'is-locked' : ''}`}
             >
-              VOTE
+              {t('vote').toUpperCase()}
             </button>
           </div>
 
@@ -389,15 +391,15 @@ export default function EntryPulseCard() {
                   letterSpacing="0.4"
                 >
                   {typeof meter?.total === 'number' && meter.total > 0
-                    ? `Vote to unlock · ${meter.total.toLocaleString()} voted`
-                    : 'Vote to see pulse'}
+                    ? `${t('voteToUnlock')} · ${meter.total.toLocaleString()} ${t('voted')}`
+                    : t('voteToSeePulse')}
                 </text>
               )}
             </svg>
             {choice && typeof meter?.total === 'number' && meter.total > 0 && (
               <div className="entry-pulse-total" aria-live="polite">
                 <span className="entry-pulse-total-num">{meter.total.toLocaleString()}</span>
-                <span className="entry-pulse-total-label">{meter.total === 1 ? 'VOTE' : 'VOTES'}</span>
+                <span className="entry-pulse-total-label">{meter.total === 1 ? t('voteWord') : t('votesWord')}</span>
               </div>
             )}
           </div>
@@ -427,7 +429,7 @@ export default function EntryPulseCard() {
               onClick={() => handleVote(rightOption.key)}
               className={`entry-pulse-vote-btn ${choice === rightOption.key ? 'is-selected' : ''} ${choice && choice !== rightOption.key ? 'is-locked' : ''}`}
             >
-              VOTE
+              {t('vote').toUpperCase()}
             </button>
           </div>
         </div>

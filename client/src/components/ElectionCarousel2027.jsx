@@ -3,6 +3,7 @@ import { DEFAULT_2027_BASELINES, ELECTIONS_2027 } from '../data/elections2027';
 import RedSentimentMeter from './RedSentimentMeter';
 import { api } from '../api/client';
 import { getCachedBootstrap, loadBootstrapOnce, updateBootstrapMeters } from '../utils/bootstrapCache';
+import { useLanguage } from '../context/LanguageContext';
 
 const STORAGE_KEY = 'opinar_2027_state_votes';
 const AUTO_ADVANCE_MS = 5500; // 5.5 seconds between slides
@@ -33,7 +34,7 @@ function buildLocalMeter(leftVotes, rightVotes) {
   return { left, right, total, leftPct, rightPct, needleValue };
 }
 
-function ContenderPortrait({ contender, hasVotedState, isSelected, onVote }) {
+function ContenderPortrait({ contender, hasVotedState, isSelected, onVote, t }) {
   const initials = contender.name
     .split(' ')
     .filter(Boolean)
@@ -56,7 +57,7 @@ function ContenderPortrait({ contender, hasVotedState, isSelected, onVote }) {
         ) : (
           <div className="ec27-portrait-placeholder" aria-hidden="true">
             <span className="ec27-placeholder-initials">{initials}</span>
-            <span className="ec27-placeholder-caption">Photo Soon</span>
+            <span className="ec27-placeholder-caption">{t('photoSoon')}</span>
           </div>
         )}
       </div>
@@ -79,7 +80,7 @@ function ContenderPortrait({ contender, hasVotedState, isSelected, onVote }) {
         }`}
         aria-pressed={isSelected || undefined}
       >
-        {isSelected ? '✓ Vote Recorded' : hasVotedState ? 'Locked' : 'Vote'}
+        {isSelected ? t('voteRecorded') : hasVotedState ? t('locked') : t('vote')}
       </button>
     </div>
   );
@@ -115,6 +116,7 @@ function readParamMeters() {
 }
 
 export default function ElectionCarousel2027({ meterOverride = null }) {
+  const { t, stateName } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [votes, setVotes] = useState({});
   const [pulseMeters, setPulseMeters] = useState({});
@@ -351,13 +353,13 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
       <div className="ec27-header">
         <div>
           <span className="ec27-kicker">
-            2027 Assembly Watch · Interactive Poll
+            {t('ec27Kicker')}
           </span>
           <h2 className="ec27-title">
-            {current.state} Legislative Assembly
+            {`${stateName(current.state)} ${t('legislativeAssembly')}`}
           </h2>
           <p className="ec27-meta">
-            {current.assemblySeats} Seats · Window: {current.expectedWindow} · Term Ends: {current.termEnds}
+            {`${current.assemblySeats} ${t('seats')} · ${t('window')}: ${current.expectedWindow} · ${t('termEnds')}: ${current.termEnds}`}
           </p>
         </div>
 
@@ -397,7 +399,7 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
               aria-current={isActive ? 'true' : undefined}
               className={`ec27-pill ${isActive ? 'is-active' : ''}`}
             >
-              <span>{item.state}</span>
+              <span>{stateName(item.state)}</span>
               {voted && <span className="ec27-pill-dot" aria-label="voted">✓</span>}
             </button>
           );
@@ -453,6 +455,7 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
                     hasVotedState={hasVotedState}
                     isSelected={votedContenderId === election.incumbent.id}
                     onVote={() => handleVote(election.id, election.incumbent.id)}
+                    t={t}
                   />
                 </div>
 
@@ -475,6 +478,7 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
                     hasVotedState={hasVotedState}
                     isSelected={votedContenderId === election.lop.id}
                     onVote={() => handleVote(election.id, election.lop.id)}
+                    t={t}
                   />
                 </div>
               </div>
@@ -508,11 +512,11 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
 
       {/* Footer Note */}
       <div className="ec27-footer">
-        <span>Incumbent Govt: {current.incumbentGov}</span>
+        <span>{`${t('incumbentGovt')}: ${current.incumbentGov}`}</span>
         <span>
           {hasVotedCurrentState
-            ? 'Your ballot for this state has been recorded.'
-            : 'One vote permitted per user per state.'}
+            ? t('ballotRecorded')
+            : t('oneVoteNote')}
         </span>
       </div>
     </section>

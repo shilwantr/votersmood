@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function RedSentimentMeter({
   value = 0,
@@ -12,6 +13,7 @@ export default function RedSentimentMeter({
   rightPct = null,
   totalVotes = null
 }) {
+  const { t } = useLanguage();
   const numericValue = Number.isFinite(Number(value)) ? Number(value) : 0;
   const clamped = Math.max(-100, Math.min(100, numericValue));
   const isUnlocked = Boolean(showPercentages);
@@ -113,8 +115,8 @@ export default function RedSentimentMeter({
             letterSpacing="0.3"
           >
             {safeTotal > 0
-              ? `Vote to unlock · ${safeTotal.toLocaleString()} voted`
-              : 'Vote to see pulse'}
+              ? `${t('voteToUnlock')} · ${safeTotal.toLocaleString()} ${t('voted')}`
+              : t('voteToSeePulse')}
           </text>
         )}
       </svg>
@@ -123,7 +125,7 @@ export default function RedSentimentMeter({
       {isUnlocked && safeTotal > 0 && (
         <div className="red-meter-total" aria-live="polite">
           <span className="red-meter-total-num">{safeTotal.toLocaleString()}</span>
-          <span className="red-meter-total-label">{safeTotal === 1 ? 'VOTE' : 'VOTES'}</span>
+          <span className="red-meter-total-label">{safeTotal === 1 ? t('voteWord') : t('votesWord')}</span>
         </div>
       )}
 
@@ -150,7 +152,7 @@ export default function RedSentimentMeter({
         ) : (
           <span className={clamped < -5 ? 'is-leaning' : ''}>{leftLabel}</span>
         )}
-        <span className="red-meter-pulse">Pulse</span>
+        <span className="red-meter-pulse">{t('pulse')}</span>
         {onVoteRight ? (
           <button
             type="button"

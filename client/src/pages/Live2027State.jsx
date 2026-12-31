@@ -11,6 +11,7 @@ import PartyBadge from '../components/PartyBadge';
 import RedSentimentMeter from '../components/RedSentimentMeter';
 import { DEFAULT_2027_BASELINES, ELECTIONS_2027 } from '../data/elections2027';
 import { getCachedBootstrap, hydrateBootstrapMeters, updateBootstrapMeters } from '../utils/bootstrapCache';
+import { useLanguage } from '../context/LanguageContext';
 
 function getVoterToken() {
   try {
@@ -39,6 +40,7 @@ function buildLocalMeter(leftVotes, rightVotes) {
 }
 
 export default function Live2027State({ stateSlug, onBack, onSelectConstituency }) {
+  const { t, stateName: trState } = useLanguage();
   const [stateInfo, setStateInfo] = useState(null);
   const [seats, setSeats] = useState([]);
   const [, setLeaderboard] = useState(null);
@@ -241,7 +243,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '8px' }}>
               <h1 className="broadsheet-title" style={{ margin: 0 }}>
-                {stateName}
+                {trState(stateName)}
               </h1>
               {typeof stateInfo?.daysUntil === 'number' && stateInfo.daysUntil > 0 && (
                 <span style={{
@@ -305,7 +307,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
             </button>
 
             <div className="desktop-filter-heading" style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--ink-black)', marginBottom: '10px', textTransform: 'uppercase' }}>
-              {`Districts (${districts.length})`}
+              {`${t('districts')} (${districts.length})`}
             </div>
 
             <div className={`mobile-filter-body ${isDistrictOpen ? 'is-open' : ''}`} style={{ marginTop: isDistrictOpen ? '10px' : 0 }}>
@@ -313,7 +315,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                 <Search size={13} color="#575753" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="text"
-                  placeholder="Filter district..."
+                  placeholder={t('filterDistrict')}
                   value={districtSearch}
                   onChange={(e) => setDistrictSearch(e.target.value)}
                   style={{ paddingLeft: '30px', height: '36px', fontSize: '13px' }}
@@ -337,7 +339,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                     color: selectedDistrict === 'All' ? '#FFFFFF' : 'var(--ink-charcoal)'
                   }}
                 >
-                  <span>All Districts</span>
+                  <span>{t('allDistricts')}</span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.8 }}>{seats.length}</span>
                 </button>
                 {filteredDistricts.map(([dist, cnt]) => {
@@ -379,21 +381,21 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                   onClick={() => setFilterMode('ALL')}
                   className={`broadsheet-tab ${filterMode === 'ALL' ? 'active' : ''}`}
                 >
-                  {`ALL (${districtScoped.length})`}
+                  {`${t('all')} (${districtScoped.length})`}
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilterMode('DECLARED')}
                   className={`broadsheet-tab ${filterMode === 'DECLARED' ? 'active' : ''}`}
                 >
-                  {`DECLARED (${declaredInScope})`}
+                  {`${t('declared')} (${declaredInScope})`}
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilterMode('TBD')}
                   className={`broadsheet-tab ${filterMode === 'TBD' ? 'active' : ''}`}
                 >
-                  {`TBD (${districtScoped.length - declaredInScope})`}
+                  {`${t('tbd')} (${districtScoped.length - declaredInScope})`}
                 </button>
               </div>
 
@@ -402,7 +404,7 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                   <Search size={14} color="#575753" style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)' }} />
                   <input
                     type="text"
-                    placeholder="Search seat or candidate..."
+                    placeholder={t('searchSeatPlaceholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     style={{ paddingLeft: '34px', height: '38px' }}
@@ -489,10 +491,10 @@ export default function Live2027State({ stateSlug, onBack, onSelectConstituency 
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13.5px' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--ink-black)', color: '#FFFFFF', fontFamily: 'var(--font-mono)', fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      <th style={{ padding: '12px 16px' }}>Constituency</th>
-                      <th style={{ padding: '12px 16px' }}>District</th>
-                      <th style={{ padding: '12px 16px' }}>Declared Parties</th>
-                      <th style={{ padding: '12px 16px', textAlign: 'right' }}>2022 Total</th>
+                      <th style={{ padding: '12px 16px' }}>{t('colConstituency')}</th>
+                      <th style={{ padding: '12px 16px' }}>{t('colDistrict')}</th>
+                      <th style={{ padding: '12px 16px' }}>{t('colDeclaredParties')}</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'right' }}>{t('colPrevTotal')}</th>
                     </tr>
                   </thead>
                   <tbody>

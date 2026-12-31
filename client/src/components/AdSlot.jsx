@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Reusable Google AdSense responsive display slot (SPA-safe).
@@ -6,6 +7,7 @@ import React, { useEffect, useRef } from 'react';
  * Usage after AdSense approval: <AdSlot slot="1234567890" />
  */
 export default function AdSlot({ slot, format = 'auto', layout = null, fullWidthResponsive = true, minHeight = 90, style = {} }) {
+  const { t } = useLanguage();
   const pushedRef = useRef(false);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function AdSlot({ slot, format = 'auto', layout = null, fullWidth
       }}
     >
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: '#94A3B8', letterSpacing: '0.08em', marginBottom: '4px', textTransform: 'uppercase' }}>
-        Advertisement
+        {t('advertisement')}
       </div>
       <ins
         className="adsbygoogle"

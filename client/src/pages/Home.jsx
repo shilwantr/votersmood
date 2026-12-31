@@ -5,6 +5,7 @@ import { getCachedBootstrap, loadBootstrapOnce } from '../utils/bootstrapCache';
 import ElectionCarousel2027 from '../components/ElectionCarousel2027';
 import OfficialElectionPoll from '../components/OfficialElectionPoll';
 import AdSlot from '../components/AdSlot';
+import { useLanguage } from '../context/LanguageContext';
 
 const navigateClient = (path) => {
   window.history.pushState({}, '', path);
@@ -13,6 +14,7 @@ const navigateClient = (path) => {
 };
 
 export default function Home({ openRegisterModal }) {
+  const { t } = useLanguage();
   const [featuredLeaders, setFeaturedLeaders] = useState([]);
   const [spotlightPoll, setSpotlightPoll] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -109,13 +111,13 @@ export default function Home({ openRegisterModal }) {
       {/* 3. PUBLIC SENTIMENT & REPRESENTATIVE STANDINGS */}
       <section className="front-section">
         <div className="front-section-head">
-          <h2 className="front-section-title">Public Sentiment &amp; Standings</h2>
+          <h2 className="front-section-title">{t('publicSentimentHeading')}</h2>
           <button
             type="button"
             onClick={() => navigateClient('/polls')}
             className="front-section-action"
           >
-            All Ballots →
+            {t('allBallots')}
           </button>
         </div>
 
@@ -126,16 +128,16 @@ export default function Home({ openRegisterModal }) {
             ) : (
               <div style={{ padding: '20px 0', textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-slate)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '8px' }}>
-                  Public Ballot Box
+                  {t('publicBallotBox')}
                 </div>
                 <div style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', fontWeight: 700, marginBottom: '8px' }}>
-                  Citizen Sentiment Surveys Open
+                  {t('surveysOpen')}
                 </div>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14.5px', color: 'var(--ink-slate)', maxWidth: '420px', margin: '0 auto 20px' }}>
-                  Cast your anonymous ballot on national and state electoral moods or evaluate sitting representatives.
+                  {t('surveysDesc')}
                 </p>
                 <button type="button" onClick={() => navigateClient('/polls')} className="btn-primary" style={{ minHeight: '42px' }}>
-                  Open Public Ballots
+                  {t('openPublicBallots')}
                 </button>
               </div>
             )}
@@ -144,7 +146,7 @@ export default function Home({ openRegisterModal }) {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px' }}>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-black)' }}>
-                Representative Standings
+                {t('repStandings')}
               </span>
               <button
                 type="button"
@@ -152,14 +154,14 @@ export default function Home({ openRegisterModal }) {
                 className="front-section-action"
                 style={{ padding: 0, minHeight: 'auto', fontSize: '10.5px' }}
               >
-                Full Ledger →
+                {t('fullLedger')}
               </button>
             </div>
 
             <div className="front-standings-list">
               {safeFeaturedLeaders.length === 0 ? (
                 <div style={{ padding: '24px 20px', fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--ink-slate)' }}>
-                  Compiling representative approval returns…
+                  {t('compilingReturns')}
                 </div>
               ) : (
                 safeFeaturedLeaders.map((leader, idx) => {
@@ -195,7 +197,7 @@ export default function Home({ openRegisterModal }) {
                           flexShrink: 0
                         }}
                       >
-                        {ratings > 0 ? `${pct}%` : 'Rate →'}
+                        {ratings > 0 ? `${pct}%` : t('rateArrow')}
                       </span>
                     </button>
                   );
