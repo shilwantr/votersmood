@@ -5,6 +5,7 @@ import { api } from '../api/client';
 import { getVibrantPartyColor } from '../utils/party_utils';
 import ElectionCarousel2027 from '../components/ElectionCarousel2027';
 import PartyBadge from '../components/PartyBadge';
+import AdSlot from '../components/AdSlot';
 
 const FALLBACK_2027_STATES = [
   { slug: 'goa', id: 'goa', state: 'Goa', expectedWindow: 'Feb 2027', approxDate: '2027-02-14', termEnds: '14 Mar 2027', assemblySeats: 40, incumbentParty: 'BJP', declaredSeats: 0 },
@@ -63,6 +64,9 @@ export default function Live2027Hub({ onSelectState }) {
 
       {/* Top 5-State Sentiment Meter (same component as Home) */}
       <ElectionCarousel2027 />
+
+      {/* In-Article Ad */}
+      <AdSlot slot="2423200812" layout="in-article" format="fluid" />
 
       {/* Minimal State Ledger Table */}
       <section style={{ marginTop: '36px' }}>

@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from 'react';
  * Reserves vertical space to prevent CLS (Cumulative Layout Shift).
  * Usage after AdSense approval: <AdSlot slot="1234567890" />
  */
-export default function AdSlot({ slot, format = 'auto', fullWidthResponsive = true, minHeight = 90, style = {} }) {
+export default function AdSlot({ slot, format = 'auto', layout = null, fullWidthResponsive = true, minHeight = 90, style = {} }) {
   const pushedRef = useRef(false);
 
   useEffect(() => {
@@ -17,6 +17,8 @@ export default function AdSlot({ slot, format = 'auto', fullWidthResponsive = tr
   }, [slot]);
 
   if (!slot) return null;
+
+  const isInArticle = layout === 'in-article';
 
   return (
     <div
@@ -34,11 +36,12 @@ export default function AdSlot({ slot, format = 'auto', fullWidthResponsive = tr
       </div>
       <ins
         className="adsbygoogle"
-        style={{ display: 'block' }}
+        style={isInArticle ? { display: 'block', textAlign: 'center' } : { display: 'block' }}
         data-ad-client="ca-pub-8545747458508595"
         data-ad-slot={slot}
         data-ad-format={format}
-        data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
+        {...(layout ? { 'data-ad-layout': layout } : {})}
+        {...(!isInArticle ? { 'data-full-width-responsive': fullWidthResponsive ? 'true' : 'false' } : {})}
       />
     </div>
   );

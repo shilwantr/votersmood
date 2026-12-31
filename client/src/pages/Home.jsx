@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { getCachedBootstrap, loadBootstrapOnce } from '../utils/bootstrapCache';
 import ElectionCarousel2027 from '../components/ElectionCarousel2027';
 import OfficialElectionPoll from '../components/OfficialElectionPoll';
+import AdSlot from '../components/AdSlot';
 
 const navigateClient = (path) => {
   window.history.pushState({}, '', path);
@@ -101,6 +102,9 @@ export default function Home({ openRegisterModal }) {
 
       {/* 1. 2027 ASSEMBLY ELECTIONS WATCH CAROUSEL */}
       <ElectionCarousel2027 />
+
+      {/* 2. IN-ARTICLE RESPONSIVE AD */}
+      <AdSlot slot="2423200812" layout="in-article" format="fluid" />
 
       {/* 3. PUBLIC SENTIMENT & REPRESENTATIVE STANDINGS */}
       <section className="front-section">
