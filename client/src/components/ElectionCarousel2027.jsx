@@ -5,6 +5,7 @@ import { api } from '../api/client';
 import { getCachedBootstrap, loadBootstrapOnce, updateBootstrapMeters } from '../utils/bootstrapCache';
 
 const STORAGE_KEY = 'opinar_2027_state_votes';
+const AUTO_ADVANCE_MS = 5500; // 5.5 seconds between slides
 
 function getVoterToken() {
   try {
@@ -49,7 +50,7 @@ function ContenderPortrait({ contender, hasVotedState, isSelected, onVote }) {
             src={contender.imageUrl}
             alt={contender.name}
             className="ec27-portrait-img"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         ) : (
@@ -119,6 +120,8 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
   const [pulseMeters, setPulseMeters] = useState({});
   const [paramMeters, setParamMeters] = useState({});
   const [announcement, setAnnouncement] = useState('');
+  const [isPaused, setIsPaused] = useState(false);
+  const [autoResetKey, setAutoResetKey] = useState(0);
 
   const trackRef = useRef(null);
   const hasInteractedRef = useRef(false);
@@ -179,11 +182,14 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
     }
   }, []);
 
-  const scrollToSlide = useCallback((targetIdx) => {
-    hasInteractedRef.current = true;
+  const scrollToSlide = useCallback((targetIdx, isAuto = false) => {
+    if (!isAuto) {
+      hasInteractedRef.current = true;
+      setAutoResetKey((k) => k + 1);
+    }
     const clampedIdx = ((targetIdx % ELECTIONS_2027.length) + ELECTIONS_2027.length) % ELECTIONS_2027.length;
     setActiveIndex(clampedIdx);
-    announceSlide(clampedIdx);
+    if (!isAuto) announceSlide(clampedIdx);
     lastSettledRef.current = clampedIdx;
 
     const track = trackRef.current;
@@ -200,6 +206,22 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
       behavior: prefersReduced ? 'auto' : 'smooth'
     });
   }, [announceSlide]);
+
+  // Auto-advance carousel every 5.5s (pauses on hover/focus/touch/hidden tab)
+  useEffect(() => {
+    if (isPaused || ELECTIONS_2027.length <= 1) return undefined;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      scrollToSlide(lastSettledRef.current + 1, true);
+    }, AUTO_ADVANCE_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, autoResetKey, scrollToSlide]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -275,6 +297,7 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
     const pollKey = `state_${stateId}`;
     const updated = { ...votes, [stateId]: contenderId };
     setVotes(updated);
+    setAutoResetKey((k) => k + 1); // Give user a full 5.5s to view the unlocked meter
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     } catch {
@@ -318,6 +341,11 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="2027 Assembly Elections Watch"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+      onTouchStart={() => setAutoResetKey((k) => k + 1)}
     >
       {/* Header Top Bar */}
       <div className="ec27-header">
@@ -331,6 +359,28 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
           <p className="ec27-meta">
             {current.assemblySeats} Seats · Window: {current.expectedWindow} · Term Ends: {current.termEnds}
           </p>
+        </div>
+
+        <div className="ec27-controls" aria-label="Slide controls">
+          <button
+            type="button"
+            className="ec27-nav-btn"
+            aria-label="Previous state election"
+            onClick={() => scrollToSlide(activeIndex - 1)}
+          >
+            ‹
+          </button>
+          <span className="ec27-counter" aria-live="off">
+            {`${activeIndex + 1} / ${ELECTIONS_2027.length}`}
+          </span>
+          <button
+            type="button"
+            className="ec27-nav-btn"
+            aria-label="Next state election"
+            onClick={() => scrollToSlide(activeIndex + 1)}
+          >
+            ›
+          </button>
         </div>
       </div>
 
@@ -429,6 +479,24 @@ export default function ElectionCarousel2027({ meterOverride = null }) {
                 </div>
               </div>
             </div>
+          );
+        })}
+      </div>
+
+      {/* Carousel Pagination Dots */}
+      <div className="ec27-dots" role="tablist" aria-label="Choose slide">
+        {ELECTIONS_2027.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={`dot-${item.id}`}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Go to ${item.state} (${idx + 1} of ${ELECTIONS_2027.length})`}
+              onClick={() => scrollToSlide(idx)}
+              className={`ec27-dot ${isActive ? 'is-active' : ''}`}
+            />
           );
         })}
       </div>

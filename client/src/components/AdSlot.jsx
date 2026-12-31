@@ -23,11 +23,16 @@ export default function AdSlot({ slot, format = 'auto', layout = null, fullWidth
   return (
     <div
       style={{
+        display: 'block',
+        position: 'relative',
+        clear: 'both',
         width: '100%',
         minHeight: `${minHeight}px`,
-        margin: '18px 0',
+        margin: '24px 0',
+        paddingBottom: '4px',
         textAlign: 'center',
         overflow: 'hidden',
+        isolation: 'isolate',
         ...style
       }}
     >
@@ -36,7 +41,7 @@ export default function AdSlot({ slot, format = 'auto', layout = null, fullWidth
       </div>
       <ins
         className="adsbygoogle"
-        style={isInArticle ? { display: 'block', textAlign: 'center' } : { display: 'block' }}
+        style={isInArticle ? { display: 'block', textAlign: 'center', maxWidth: '100%' } : { display: 'block', maxWidth: '100%' }}
         data-ad-client="ca-pub-8545747458508595"
         data-ad-slot={slot}
         data-ad-format={format}

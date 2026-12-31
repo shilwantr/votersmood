@@ -359,32 +359,19 @@ export default function EntryPulseCard() {
                     y="145"
                     textAnchor="middle"
                     fontFamily="var(--font-mono)"
-                    fontSize="11.5"
-                    fontWeight="700"
+                    fontSize="12.5"
+                    fontWeight="800"
                     fill={chosenSide === 'left' ? '#DC2626' : '#525252'}
                   >
                     {`${displayLeftPct}%`}
                   </text>
-                  {typeof meter?.total === 'number' && meter.total > 0 && (
-                    <text
-                      x="120"
-                      y="146"
-                      textAnchor="middle"
-                      fontFamily="var(--font-mono)"
-                      fontSize="9"
-                      fontWeight="700"
-                      fill="#525252"
-                    >
-                      {`${meter.total.toLocaleString()} ${meter.total === 1 ? 'vote' : 'votes'}`}
-                    </text>
-                  )}
                   <text
                     x="209"
                     y="145"
                     textAnchor="middle"
                     fontFamily="var(--font-mono)"
-                    fontSize="11.5"
-                    fontWeight="700"
+                    fontSize="12.5"
+                    fontWeight="800"
                     fill={chosenSide === 'right' ? '#DC2626' : '#525252'}
                   >
                     {`${displayRightPct}%`}
@@ -407,6 +394,12 @@ export default function EntryPulseCard() {
                 </text>
               )}
             </svg>
+            {choice && typeof meter?.total === 'number' && meter.total > 0 && (
+              <div className="entry-pulse-total" aria-live="polite">
+                <span className="entry-pulse-total-num">{meter.total.toLocaleString()}</span>
+                <span className="entry-pulse-total-label">{meter.total === 1 ? 'VOTE' : 'VOTES'}</span>
+              </div>
+            )}
           </div>
 
           {/* RIGHT OPTION */}

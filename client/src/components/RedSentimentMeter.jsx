@@ -75,7 +75,7 @@ export default function RedSentimentMeter({
           <circle cx="100" cy="100" r="3.5" fill={isUnlocked ? '#DC2626' : '#E5E5E5'} />
         </g>
 
-        {/* Pre-vote lock prompt OR Post-vote percentage & vote count */}
+        {/* Pre-vote lock prompt OR Post-vote percentage split */}
         {isUnlocked && typeof leftPct === 'number' && typeof rightPct === 'number' ? (
           <>
             <text
@@ -83,32 +83,19 @@ export default function RedSentimentMeter({
               y="119"
               textAnchor="middle"
               fontFamily="var(--font-mono)"
-              fontSize="10.5"
-              fontWeight="700"
+              fontSize="11"
+              fontWeight="800"
               fill={selectedSide === 'left' ? '#DC2626' : '#525252'}
             >
               {`${leftPct}%`}
             </text>
-            {safeTotal > 0 && (
-              <text
-                x="100"
-                y="120"
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontSize="8.2"
-                fontWeight="700"
-                fill="#525252"
-              >
-                {`${safeTotal.toLocaleString()} ${safeTotal === 1 ? 'vote' : 'votes'}`}
-              </text>
-            )}
             <text
               x="174"
               y="119"
               textAnchor="middle"
               fontFamily="var(--font-mono)"
-              fontSize="10.5"
-              fontWeight="700"
+              fontSize="11"
+              fontWeight="800"
               fill={selectedSide === 'right' ? '#DC2626' : '#525252'}
             >
               {`${rightPct}%`}
@@ -131,6 +118,14 @@ export default function RedSentimentMeter({
           </text>
         )}
       </svg>
+
+      {/* Big total vote readout centered under the meter borders after voting */}
+      {isUnlocked && safeTotal > 0 && (
+        <div className="red-meter-total" aria-live="polite">
+          <span className="red-meter-total-num">{safeTotal.toLocaleString()}</span>
+          <span className="red-meter-total-label">{safeTotal === 1 ? 'VOTE' : 'VOTES'}</span>
+        </div>
+      )}
 
       {/* Meter Axis Labels */}
       <div className="red-meter-labels">

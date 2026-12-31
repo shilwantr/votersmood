@@ -373,8 +373,32 @@ a {
 
 .entry-pulse-meter {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+.entry-pulse-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -10px;
+  line-height: 1.05;
+}
+.entry-pulse-total-num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink-black);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.entry-pulse-total-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-slate);
+  margin-top: 2px;
 }
 .entry-pulse-svg {
   width: 100%;
@@ -2234,6 +2258,42 @@ dialog.nav-drawer::backdrop {
   cursor: not-allowed;
 }
 
+.ec27-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ec27-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--ink-slate);
+  border-radius: 9999px;
+  background-color: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: width 220ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.ec27-dot:hover {
+  border-color: var(--ink-black);
+  background-color: var(--ink-silver);
+}
+
+.ec27-dot.is-active {
+  width: 24px;
+  border-color: var(--accent-crimson);
+  background-color: var(--accent-crimson);
+}
+
+.ec27-dot:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 2px;
+}
+
 .ec27-footer {
   margin-top: 22px;
   padding-top: 14px;
@@ -2270,6 +2330,35 @@ dialog.nav-drawer::backdrop {
   .red-meter-needle {
     transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+}
+
+.red-meter-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -6px;
+  margin-bottom: 4px;
+  padding: 2px 10px 0;
+  line-height: 1.05;
+}
+
+.red-meter-total-num {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink-black);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.red-meter-total-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-slate);
+  margin-top: 2px;
 }
 
 .red-meter-labels {
@@ -2400,6 +2489,12 @@ dialog.nav-drawer::backdrop {
   .red-meter {
     max-width: 190px;
   }
+  .red-meter-total-num {
+    font-size: 21px;
+  }
+  .entry-pulse-total-num {
+    font-size: 22px;
+  }
   .ec27-portrait-frame {
     width: 96px;
     height: 96px;
@@ -2419,7 +2514,43 @@ dialog.nav-drawer::backdrop {
     font-size: 10.5px;
     padding: 0 10px;
   }
-  .ec27-footer {
+  .ec27-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ec27-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--ink-slate);
+  border-radius: 9999px;
+  background-color: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: width 220ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.ec27-dot:hover {
+  border-color: var(--ink-black);
+  background-color: var(--ink-silver);
+}
+
+.ec27-dot.is-active {
+  width: 24px;
+  border-color: var(--accent-crimson);
+  background-color: var(--accent-crimson);
+}
+
+.ec27-dot:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 2px;
+}
+
+.ec27-footer {
     flex-direction: column;
     align-items: flex-start;
   }
