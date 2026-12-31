@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import RegisterModal from './components/RegisterModal';
 import ErrorBoundary from './components/ErrorBoundary';
 import EntryPulseCard from './components/EntryPulseCard';
+import AdSlot from './components/AdSlot';
 import Home from './pages/Home';
 import Polls from './pages/Polls';
 import Leaders from './pages/Leaders';
@@ -463,6 +464,15 @@ function AppContent() {
             )}
         </ErrorBoundary>
       </main>
+
+      {!(activeTab === 'elections' && electionCategory === 'MAP') && activeTab !== 'privacy-policy' && activeTab !== 'admin' && (
+        <div className="container">
+          <AdSlot
+            key={`${activeTab}:${selectedElection?.constituencySlug || selectedLive2027?.constituencySlug || selectedLive2027?.stateSlug || selectedLeaderSlug || ''}`}
+            slot="1780202989"
+          />
+        </div>
+      )}
 
       {!(activeTab === 'elections' && electionCategory === 'MAP') && (
         <Footer onNavigatePath={handleNavigatePath} />
