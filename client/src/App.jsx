@@ -7,7 +7,7 @@ import Footer from './components/Footer';
 import RegisterModal from './components/RegisterModal';
 import ErrorBoundary from './components/ErrorBoundary';
 import EntryPulseCard from './components/EntryPulseCard';
-import AdSlot from './components/AdSlot';
+import PaidInternshipAd from './components/PaidInternshipAd';
 import Home from './pages/Home';
 import Polls from './pages/Polls';
 import Leaders from './pages/Leaders';
@@ -468,9 +468,9 @@ function AppContent() {
 
       {!(activeTab === 'elections' && electionCategory === 'MAP') && activeTab !== 'privacy-policy' && activeTab !== 'admin' && (
         <div className="container">
-          <AdSlot
-            key={`${activeTab}:${selectedElection?.constituencySlug || selectedLive2027?.constituencySlug || selectedLive2027?.stateSlug || selectedLeaderSlug || ''}`}
-            slot="1780202989"
+          <PaidInternshipAd
+            key={`pi-${activeTab}:${selectedElection?.constituencySlug || selectedLive2027?.constituencySlug || selectedLive2027?.stateSlug || selectedLeaderSlug || ''}`}
+            variant={activeTab === 'discussions' || activeTab === 'live-2027' ? 'certificate' : 'referral'}
           />
         </div>
       )}

@@ -5,7 +5,7 @@ import { api } from '../api/client';
 import { getVibrantPartyColor } from '../utils/party_utils';
 import ElectionCarousel2027 from '../components/ElectionCarousel2027';
 import PartyBadge from '../components/PartyBadge';
-import AdSlot from '../components/AdSlot';
+import PaidInternshipAd from '../components/PaidInternshipAd';
 import { useLanguage } from '../context/LanguageContext';
 
 const FALLBACK_2027_STATES = [
@@ -67,8 +67,8 @@ export default function Live2027Hub({ onSelectState }) {
       {/* Top 5-State Sentiment Meter (same component as Home) */}
       <ElectionCarousel2027 />
 
-      {/* In-Article Ad */}
-      <AdSlot slot="2423200812" layout="in-article" format="fluid" />
+      {/* PaidInternship.in House Promo */}
+      <PaidInternshipAd variant="referral" />
 
       {/* Minimal State Ledger Table */}
       <section style={{ marginTop: '36px' }}>
